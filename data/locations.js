@@ -134,24 +134,6 @@ const GALLERY_DATA = {
       story: "Taitung, with its mountains and plains, has a rich cultural history dating back 3000 years to the Neolithic period. The Beinan Archaeological Site, discovered during railway construction in the 1980s, revealed a sophisticated Neolithic culture with slate coffins, jade ornaments, and evidence of long-distance trade networks to the Philippines and beyond.\n\nIn addition to the diverse prehistoric culture, the contemporary Indigenous groups residing on the Taitung plain also provide insights into the lineage of Austronesian people and their interactions both within the island and across the Pacific Ocean.\n\nThe landscape narrates the present and past. Its location and name reveal years of cultural growth. This series of photos attempts to visualise time in images.",
       photos: [
         {
-          filename: "dong-001-peinan-archaeological-site.jpg",
-          caption: "Peinan Archaeological Site.",
-          alt: "",
-          date: "2024-2025"
-        },
-        {
-          filename: "dong-002-peinan-cultural-remains.jpg",
-          caption: "Peinan cultural remains.",
-          alt: "",
-          date: "2024-2025"
-        },
-        {
-          filename: "dong-003-the-reflection.jpg",
-          caption: "The reflection.",
-          alt: "",
-          date: "2024-2025"
-        },
-        {
           filename: "dong-004-jinglun-hot-spring.jpg",
           caption: "Jinglun Hot Spring.",
           alt: "",
@@ -170,14 +152,56 @@ const GALLERY_DATA = {
           date: "2024-2025"
         },
         {
-          filename: "dong-007-piaski.png",
-          caption: "Piaski.",
+          filename: "dong-007-katratripulr.png",
+          caption: "Katratripulr.",
           alt: "",
           date: "2024-2025"
         },
         {
-          filename: "dong-008-real-estate.png",
-          caption: "Real estate.",
+          filename: "dong-008-tamalakaw.png",
+          caption: "Tamalakaw.",
+          alt: "",
+          date: "2024-2025"
+        },
+        {
+          filename: "dong-009-pinaski.png",
+          caption: "Pinaski.",
+          alt: "",
+          date: "2024-2025"
+        },
+        {
+          filename: "dong-010-railroad.png",
+          caption: "Railroad.",
+          alt: "",
+          date: "2024-2025"
+        },
+        {
+          filename: "dong-011-sacred-place.png",
+          caption: "Sacred place.",
+          alt: "",
+          date: "2024-2025"
+        },
+        {
+          filename: "dong-012-sanasai-legend.png",
+          caption: "Sanasai legend.",
+          alt: "",
+          date: "2024-2025"
+        },
+        {
+          filename: "dong-013-summer.png",
+          caption: "Summer.",
+          alt: "",
+          date: "2024-2025"
+        },
+        {
+          filename: "dong-014-transportation.png",
+          caption: "Transportation.",
+          alt: "",
+          date: "2024-2025"
+        },
+        {
+          filename: "dong-015-winter.png",
+          caption: "Winter.",
           alt: "",
           date: "2024-2025"
         },
