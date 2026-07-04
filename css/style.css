@@ -291,23 +291,43 @@ button {
   cursor: pointer;
 }
 
-.marker-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--black);
-  border: 2px solid var(--black);
-  transition: transform var(--duration-fast) var(--ease), background var(--duration-fast);
-  box-shadow: 0 0 0 0 var(--black-a30);
+.marker-glyph {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--duration-fast) var(--ease);
+  filter: drop-shadow(0 0 1px var(--white)) drop-shadow(0 0 1px var(--white)) drop-shadow(0 0 .6px var(--white));
+  animation: marker-glow 2.6s var(--ease) infinite;
 }
 
-.marker-wrap:hover .marker-dot,
-.marker-wrap.active .marker-dot {
+.marker-cross line {
+  stroke: var(--black);
+  stroke-width: 1.6;
+}
+
+.marker-cross-dot {
+  fill: var(--black);
+}
+
+.marker-cross-bg {
+  fill: transparent;
+  stroke: none;
+  transition: fill var(--duration-fast), stroke var(--duration-fast);
+}
+
+.marker-wrap:hover .marker-glyph,
+.marker-wrap.active .marker-glyph {
   transform: scale(1.4);
+  animation: none;
 }
 
-.marker-wrap.active .marker-dot {
-  background: var(--white);
+.marker-wrap.active .marker-cross-bg {
+  fill: var(--white);
+  stroke: var(--black);
+  stroke-width: 1;
 }
 
 .marker-label {
@@ -332,20 +352,10 @@ button {
   transform: translateY(0);
 }
 
-/* Pulse animation for idle markers */
-@keyframes pulse-ring {
-  0%   { box-shadow: 0 0 0 0 var(--black-a25); }
-  70%  { box-shadow: 0 0 0 8px rgba(10,10,10,0); }
-  100% { box-shadow: 0 0 0 0 rgba(10,10,10,0); }
-}
-
-.marker-dot {
-  animation: pulse-ring 2.8s var(--ease) infinite;
-}
-
-.marker-wrap.active .marker-dot,
-.marker-wrap:hover .marker-dot {
-  animation: none;
+/* Idle glow animation — soft ambient pulse around the marker */
+@keyframes marker-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0), 0 0 0 0 rgba(10,10,10,0); }
+  50%      { box-shadow: 0 0 7px 2px rgba(255,255,255,0.75), 0 0 2px 1px rgba(10,10,10,0.45); }
 }
 
 /* ── Detail Panel ─────────────────────────────────────────── */
@@ -835,7 +845,7 @@ button {
 /* ── Reduced motion ──────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
-  .marker-dot {
+  .marker-glyph {
     animation: none;
   }
   #detail-panel,
@@ -843,7 +853,7 @@ button {
   #lightbox,
   .photo-item img,
   .photo-overlay,
-  .marker-dot,
+  .marker-glyph,
   .marker-label {
     transition: none;
   }
