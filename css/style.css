@@ -597,6 +597,37 @@ button {
   text-transform: uppercase;
 }
 
+/* Return to map — closes the panel and zooms back out to the overview */
+#panel-footer {
+  margin-top: var(--space-10);
+}
+
+.return-btn {
+  display: block;
+  width: 100%;
+  padding: var(--space-4);
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: transparent;
+  border: 1px solid var(--black);
+  cursor: pointer;
+  transition: background var(--duration-fast), color var(--duration-fast);
+}
+
+.return-btn:hover,
+.return-btn:focus-visible {
+  background: var(--black);
+  color: var(--white);
+}
+
+.return-btn:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 3px;
+}
+
 /* ── Lightbox ─────────────────────────────────────────────── */
 
 #lightbox {
@@ -955,8 +986,15 @@ button {
     color: var(--white);
   }
 
+  /* The arrows float over the photo on mobile, so the photo can use the
+     full screen width minus a small margin. The inner box must allow that
+     width too, or the photo spills off the right edge. */
+  #lightbox-inner {
+    max-width: 100vw;
+  }
+
   #lightbox-img {
-    max-width: 95vw;
+    max-width: calc(100vw - 2 * var(--space-3));
     max-height: 65vh;
   }
 }

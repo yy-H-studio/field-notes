@@ -155,19 +155,47 @@ function openPanel(id) {
   const heading = document.getElementById('panel-name');
   if (heading) heading.focus({ preventScroll: true });
 
-  const targetLng = loc.coordinates[1];
-  const adjustedLng = window.innerWidth > 768
-    ? targetLng - 0.35
-    : targetLng;
+  flyToLocation(loc);
+}
 
-  map.flyTo([loc.coordinates[0], adjustedLng], 11, {
-    animate: true,
+// Zoom to a location so it sits in the middle of the part of the map
+// that is still visible beside the open panel.
+function flyToLocation(loc) {
+  const panel = document.getElementById('detail-panel');
+
+  // Width of map left uncovered once the panel is open. On mobile the
+  // panel covers the whole screen, so no adjustment is needed.
+  const visibleW = window.innerWidth > 768
+    ? window.innerWidth - panel.offsetWidth
+    : map.getSize().x;
+
+  // Leaflet may still think the map is full width (the map container
+  // shrinks with a CSS transition), so pad by whatever it can't see.
+  const padRight = Math.max(0, map.getSize().x - visibleW);
+
+  const point = L.latLng(loc.coordinates[0], loc.coordinates[1]);
+
+  // After the flight, tell Leaflet the map's real size. pan:false keeps
+  // everything exactly where it is on screen.
+  map.once('moveend', () => map.invalidateSize({ pan: false }));
+
+  map.flyToBounds(L.latLngBounds(point, point), {
+    paddingBottomRight: [padRight, 0],
+    maxZoom: 11,
     duration: 1.2,
     easeLinearity: 0.4,
   });
 }
 
-function closePanel() {
+// Run after the map container finishes resizing (CSS transition on #map).
+function afterMapResize(fn) {
+  setTimeout(() => {
+    map.invalidateSize({ pan: false });
+    if (typeof fn === 'function') fn();
+  }, 420);
+}
+
+function closePanel(then) {
   activeId = null;
   const panel = document.getElementById('detail-panel');
   panel.classList.remove('open');
@@ -179,6 +207,9 @@ function closePanel() {
 
   const baseTitle = (GALLERY_DATA.meta && GALLERY_DATA.meta.title) || 'Field Notes';
   document.title = baseTitle;
+
+  // The map grows back to full width — let Leaflet know, then run `then`.
+  afterMapResize(then);
 }
 
 function capturePanelFocus() {
@@ -240,7 +271,8 @@ function populatePanel(loc) {
 }
 
 function bindPanelClose() {
-  document.getElementById('panel-close').addEventListener('click', closePanel);
+  document.getElementById('panel-close').addEventListener('click', () => closePanel());
+  document.getElementById('panel-return').addEventListener('click', resetView);
 
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
@@ -257,9 +289,11 @@ function bindPanelClose() {
 
 /* ── Reset ────────────────────────────────────────────────── */
 
+// Close the panel, then zoom back out to the overview of all locations.
 function resetView() {
-  closePanel();
-  map.flyTo([22.35, 121.15], 9, { animate: true, duration: 1.0 });
+  closePanel(() => {
+    map.flyTo([22.35, 121.15], 9, { animate: true, duration: 1.0 });
+  });
 }
 
 /* ── Photos ───────────────────────────────────────────────── */
